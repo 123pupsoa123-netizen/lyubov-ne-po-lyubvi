@@ -2,7 +2,12 @@
 set -euo pipefail
 API=https://api.supabase.com/v1
 NAME=lyubov-ne-po-lyubvi
-sb(){ curl -sS --fail-with-body -H "Authorization: Bearer $SB_TOKEN" "$@"; }
+sb(){
+  local r c
+  r=$(curl -sS -w '\n%{http_code}' -H "Authorization: Bearer $SB_TOKEN" "$@") || { echo "curl failed" >&2; return 1; }
+  c=${r##*$'\n'}; r=${r%$'\n'*}
+  case "$c" in 2*) printf '%s' "$r";; *) echo "Supabase API HTTP $c: $r" >&2; return 1;; esac
+}
 
 ME=$(curl -sS "https://api.telegram.org/bot$BOT_TOKEN/getMe")
 echo "$ME" | jq -e .ok >/dev/null || { echo "Bad bot token"; exit 1; }
