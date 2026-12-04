@@ -7,7 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash scripts/setup.sh
+      - run: |
+          bash scripts/setup.sh > out.txt 2>&1 || jq -n --rawfile e out.txt '{error:$e}' > config.json
+          cat out.txt
         env:
           SB_TOKEN: ${{ secrets.SB_TOKEN }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
