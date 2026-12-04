@@ -1,0 +1,3 @@
+{
+  "error": "Supabase API HTTP 403: {\"message\":\"Missing required permission(s): organizations_read\",\"error\":{\"missing_permissions\":[\"organizations_read\"]}}\n"
+}
